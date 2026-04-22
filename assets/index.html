@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clima Pro AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .transition-bg { transition: background 0.8s ease; }
+    .glass { background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); }
+    .hidden { display: none; }
+    .custom-scrollbar::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body id="main-container" class="min-h-screen transition-bg bg-blue-600 text-white font-sans">
+  
+  <div class="p-6 max-w-md mx-auto">
+    <h1 class="text-3xl font-bold text-center mb-6">🌦️ Clima Pro <span class="text-yellow-300">AI</span></h1>
+
+    <div class="flex gap-2 mb-4">
+      <input id="city" type="text" placeholder="Buscar ciudad..." 
+             class="flex-1 p-3 rounded-xl text-black outline-none shadow-lg">
+      <button onclick="getWeather()" class="bg-white/20 p-3 rounded-xl hover:bg-white/30 text-2xl shadow-lg">🔍</button>
+    </div>
+
+    <button onclick="getLocation()" 
+            class="w-full mb-6 bg-white/10 border border-white/20 py-2 rounded-xl hover:bg-white/20 transition text-sm">
+      📍 Usar mi ubicación actual
+    </button>
+
+    <div id="ai-suggestion" class="glass rounded-2xl p-4 mb-6 hidden border-l-4 border-yellow-300 shadow-xl">
+        <div class="flex items-center mb-2">
+            <span class="text-xl mr-2">🤖</span>
+            <h4 class="font-bold text-xs uppercase tracking-widest text-yellow-200">Asistente de IA</h4>
+        </div>
+        <p id="ai-text" class="text-sm leading-relaxed italic">Analizando condiciones...</p>
+    </div>
+
+    <div id="weather" class="glass rounded-3xl p-6 text-center shadow-2xl hidden mb-8"></div>
+
+    <div id="forecast-section" class="hidden">
+        <h3 class="font-bold mb-4 ml-1 text-sm uppercase opacity-80">Tendencia Semanal</h3>
+        <div id="forecast" class="flex gap-4 overflow-x-auto pb-4 custom-scrollbar"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
